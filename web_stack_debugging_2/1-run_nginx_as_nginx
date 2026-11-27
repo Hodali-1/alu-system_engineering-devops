@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Configures nginx to run as the nginx user and listen on port 8080
+if ! id nginx > /dev/null 2>&1; then useradd -r -s /usr/sbin/nologin nginx; fi
 sed -i -E 's/^#?user .*/user nginx;/' /etc/nginx/nginx.conf
 sed -i -E 's/listen (\[::\]:)?80([ ;])/listen \18080\2/' /etc/nginx/sites-enabled/default
 chmod 644 /etc/nginx/nginx.conf
