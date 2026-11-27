@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Configures nginx to run as the nginx user and listen on port 8080
+sed -i -E 's/^#?user .*/user nginx;/' /etc/nginx/nginx.conf
+sed -i -E 's/listen (\[::\]:)?80([ ;])/listen \18080\2/' /etc/nginx/sites-enabled/default
+chmod 644 /etc/nginx/nginx.conf
+chown -R nginx:nginx /var/log/nginx /var/lib/nginx
+pkill -x nginx
+sleep 1
+touch /run/nginx.pid
+chown nginx:nginx /run/nginx.pid
+su -s /bin/bash nginx -c "nginx"
